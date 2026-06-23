@@ -1125,3 +1125,24 @@ function clearGlobalSearch() {
   document.getElementById('search-results-section').style.display = 'none';
   document.getElementById('sections-wrapper').style.display = 'block';
 }
+async function sendPasswordReset() {
+  try {
+    const email = currentUser.email;
+
+    const res = await fetch(
+      getBackendlessUserURL('restorepassword/' + encodeURIComponent(email)),
+      {
+        method: 'GET'
+      }
+    );
+
+    if (!res.ok) {
+      throw new Error('Failed to send reset email');
+    }
+
+    showToast('Password reset email sent successfully!', 'success');
+  } catch (err) {
+    console.error(err);
+    showToast('Could not send reset email', 'error');
+  }
+}

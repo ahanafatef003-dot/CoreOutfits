@@ -290,6 +290,21 @@
           <div class="glass-card" style="padding: 28px; border-radius: 20px; max-width: 720px;">
             <h3 style="font-size:1.25rem; font-weight:500; margin-bottom:20px;">Store Settings</h3>
             <form id="settings-form" style="display:flex; flex-direction:column; gap:18px;">
+              <hr style="margin:20px 0;">
+
+<h3>Account Security</h3>
+
+<button
+  type="button"
+  class="btn-admin-primary"
+  onclick="sendPasswordReset()"
+>
+  Send Password Reset Email
+</button>
+
+<p style="font-size:12px; margin-top:10px;">
+  An email will be sent to your login email address.
+</p>
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:18px;">
                 <div>
                   <label class="admin-label" for="set-store-name">Store Name</label>
